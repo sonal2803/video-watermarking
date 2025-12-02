@@ -1,0 +1,34 @@
+{
+  "videos": [
+    {
+      "path": "data/kinetics_full\\videos_val\\--07WQ2iBlw.mp4"
+    },
+    {
+      "path": "data/kinetics_full\\videos_val\\--33Lscn6sk.mp4"
+    },
+    {
+      "path": "data/kinetics_full\\videos_val\\--7goKgS4kc.mp4"
+    },
+    {
+      "path": "data/kinetics_full\\videos_val\\--7qK_w-g3Y.mp4"
+    },
+    {
+      "path": "data/kinetics_full\\videos_val\\--7VUM9MKg4.mp4"
+    },
+    {
+      "path": "data/kinetics_full\\videos_val\\--8FQVwWH0M.mp4"
+    },
+    {
+      "path": "data/kinetics_full\\videos_val\\--9s8lCov-I.mp4"
+    },
+    {
+      "path": "data/kinetics_full\\videos_val\\--AbCB6WSN0.mp4"
+    },
+    {
+      "path": "data/kinetics_full\\videos_val\\--bGIeO_7Jo.mp4"
+    },
+    {
+      "path": "data/kinetics_full\\videos_val\\--dVV4_CSvw.mp4"
+    }
+  ]
+}

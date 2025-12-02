@@ -1,0 +1,18 @@
+name: watermarking
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - numpy>=1.24
+  - scipy>=1.10
+  - opencv>=4.8
+  - tqdm>=4.66
+  - pytorch>=2.3
+  - torchvision>=0.18
+  - torchaudio>=2.3
+  - pip
+  - pip:
+      - typing-extensions>=4.7
+

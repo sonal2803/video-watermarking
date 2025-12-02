@@ -1,0 +1,10 @@
+{
+  "videos": [
+    {
+      "path": "data/kinetics_subset\\drumming\\sample1.mp4"
+    },
+    {
+      "path": "data/kinetics_subset\\dancing\\sample2.mp4"
+    }
+  ]
+}
