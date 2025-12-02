@@ -1,48 +1,68 @@
-Content-Adaptive Watermarking for Generative Video
+# 🎥 Content-Adaptive Watermarking for Generative Video
 
-Overview
-- Frequency-domain watermarking per-frame with keyed pseudo-random sequences
-- Robustness evaluation under common edits: crop, JPEG-like compression, frame-rate changes
-- Simple synthetic video generator for smoke testing
+This repository implements a content-adaptive frequency-domain video watermarking system with an adversarially trained detector. The pipeline embeds robust DCT-based watermarks per frame, performs temporal detection using GRU, and tests resilience against real-world distortions and generative model transformations.
 
-Quickstart (Conda)
-1. Install Anaconda/Miniconda (already done).
-2. From the project root, create the environment:
-   - conda env create -f environment.yml
-   - conda activate watermarking
-3. Run the smoke test:
-   - python tests/smoke_test.py
+---
 
-Project Layout
-- `watermarking/`: Embed/extract utilities (DCT-based)
-- `video_ops/`: Video I/O and synthetic generators
-- `attacks/`: Basic distortion operators
-- `datasets/`: Local video folder loader and Kinetics subset loader
-- `scripts/`: Helpers like small Kinetics subset downloader
-- `tests/`: Smoke tests and examples
+## 🚀 Features
 
-Notes
-- OpenCV is used for video I/O. On Windows, conda handles the binary build.
-- The smoke test generates a synthetic video in-memory; no dataset needed.
+### Watermark Embedding
+- DCT-based embedding per frame  
+- Keyed pseudo-random coefficient selection  
+- Content-adaptive embedding strength  
+- Error-correcting code (Hamming 7,4)
 
-Novelty Direction
-- Adversarially train a lightweight detector against differentiable spatial, temporal, and compression edits.
-- Evaluate cross-generator robustness and edge latency constraints.
+### Watermark Detection
+- Lightweight CNN detector  
+- GRU temporal decision model  
+- Bit recovery using ECC  
+- Robust to common and adversarial distortions
 
-Training (Prototype)
-- Create/activate env, then run:
-  - pip install -e .
-  - python training/adv_train.py
+### Attack Simulation
+Robustness evaluated under:
+- Cropping  
+- JPEG-like compression  
+- Frame-rate changes  
+- Gaussian blur & noise  
+- Random frame dropping  
+- Re-encoding  
+- Differentiable adversarial attacks
 
-Evaluation (Prototype)
-- Baseline DCT detector TPR/FPR under attacks:
-  - python evaluation/eval.py
+### Dataset Support
+- Synthetic video generator (default)
+- Local MP4 folder loader
+- Optional Kinetics subset downloader
 
-Datasets
-- Synthetic: used by default; no download needed.
-- Local videos: point to a directory of MP4s with the `LocalVideoFolder` dataset.
-- Kinetics small subset (demo):
-  - python scripts/download_kinetics_subset.py
-  - Manifest at `data/kinetics_subset/manifest.json` can be used with `KineticsSubset`.
+---
 
+## 📁 Project Layout
 
+watermarking/
+embed.py
+detect.py
+ecc.py
+video_ops/
+io.py
+synthetic.py
+attacks/
+compression.py
+crop.py
+augment.py
+datasets/
+local.py
+kinetics.py
+scripts/
+download_kinetics_subset.py
+tests/
+smoke_test.py
+training/
+adv_train.py
+evaluation/
+eval.py
+
+## 📂 Dataset Information (IMPORTANT)
+
+This repository originally contained large MP4 files (Kinetics subset), but they were removed due to GitHub’s 100MB limit.
+
+### Synthetic Dataset
+Used by default — no download needed.
